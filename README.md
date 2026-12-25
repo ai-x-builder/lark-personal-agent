@@ -2,55 +2,35 @@
 
 **Your Lark workspace, powered by your AI agents.**
 
-Lark Personal Agent (LPA) is a local-first, event-driven framework that connects
-your Lark (Feishu) workspace with AI agents through a unified plugin architecture.
+LPA is a personal assistant framework for Lark (Feishu) that runs independently on your computer. It monitors the direct messages, group chats, and tasks you select. Your rules determine when to reply, when to ask for approval, and which local project and AI session should handle each task.
 
-It is designed to monitor messages and tasks, apply configurable policies,
-and delegate work to the right AI agent while keeping you in control.
+> **Design stage.** The core technology choices are confirmed. This repository contains design documents and a directory scaffold. There is no installable or runnable release yet.
 
-## Features
+## Two ways to start work
 
-- **Message Monitoring** — Subscribe to direct messages and group conversations.
-- **Smart Replies** — Automatically reply, request approval, or ignore messages.
-- **Task Automation** — Detect assigned tasks and route them to project-specific agents.
-- **Configurable Policies** — Define how events are filtered, processed, and handled.
-- **Pluggable Agents** — Integrate Codex and other AI agents through a unified protocol.
-- **Human-in-the-Loop** — Review and approve actions before execution.
-- **Local-First** — Run on your own machine with local configuration and state.
+- **From a conversation.** A teammate asks you in a group chat to fix a bug and add a test. You can automatically reply “Got it” and decide separately whether to create a parent task and two subtasks in Lark.
+- **From a Lark task.** A teammate assigns a task directly to you. LPA checks the assignee and completion status, uses rules such as task list mappings to select a local project, and gives each actionable task its own session.
 
-## Architecture
+Lark manages the task hierarchy and completion status. LPA tracks dependencies, execution progress, and pending approvals. Codex is one of several possible consumers. Rules, templates, and manual workflows remain available with AI disabled.
 
-    Lark (Feishu)
-          │
-       lark-cli
-          │
-    Source Plugins
-          │
-       LPA Core
-    ┌─────┴─────┐
-    │  Policies │
-    │  Routing  │
-    │  Queue    │
-    │  State    │
-    └─────┬─────┘
-          │
-    Consumer Plugins
-          │
-    Codex · Other AI Agents · Custom Handlers
-          │
-    Approval & Action Plugins
+## Where to start
 
-## Design Principles
+| What you want to know | Guide |
+|---|---|
+| Who LPA serves, which problems it solves, and how to prioritize features | [Product principles](PRODUCT_SENSE.md) |
+| How a message becomes a task, who can approve actions, and what each plugin does | [Interaction and domain design](DESIGN.md) |
+| How the Go core dispatches events, manages plugins, and recovers from interruptions | [Architecture and technology decisions](ARCHITECTURE.md) |
+| Current progress, proposed delivery sequence, and completion criteria | [Product roadmap](ROADMAP.md) |
 
-- Everything is a plugin.
-- Events follow a unified protocol.
-- AI agents are interchangeable consumers.
-- Policies govern execution.
-- Humans retain control.
+## Technical references
 
-## Project Status
+| Topic | Reference |
+|---|---|
+| Envelope fields, message types, action receipts, and a message-by-message trace | [Unified message protocol](docs/protocol.md) |
+| SQLite relationships, uniqueness constraints, transactions, and recovery | [Data model](docs/data-model.md) |
+| Plugin manifests, subscriptions, routing, permissions, and configuration changes | [Configuration](docs/configuration.md) |
 
-🚧 Early development. The architecture and plugin interfaces are under active design.
+For a first review, follow [one group message through two sessions](DESIGN.md#5-from-one-group-message-to-two-sessions), then check the [acceptance criteria](DESIGN.md#6-acceptance-criteria). The roadmap tracks design and validation status.
 
 ## License
 
